@@ -1,0 +1,6 @@
+{
+  "name": "Snap & Cook",
+  "description": "Upload any food or ingredient photo and turn it into a complete, chef-crafted magazine recipe powered by Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes aroma-rise {
+  0% {
+    transform: translateY(6px) scale(0.95);
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-12px) scale(1.06);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-aroma-1 {
+  animation: aroma-rise 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-aroma-2 {
+  animation: aroma-rise 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.7s infinite;
+}
+
+.animate-aroma-3 {
+  animation: aroma-rise 2.4s cubic-bezier(0.16, 1, 0.3, 1) 1.4s infinite;
+}
+
+.shimmer-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(217, 119, 6, 0.12) 50%,
+    transparent 100%
+  );
+  animation: shimmer-sweep 1.8s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aroma-1,
+  .animate-aroma-2,
+  .animate-aroma-3,
+  .shimmer-bar::after {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #1a1612 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-container {
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+}
